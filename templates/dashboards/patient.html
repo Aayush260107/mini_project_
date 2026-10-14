@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Patient dashboard{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-6xl px-4 py-10">
+  <h1 class="text-2xl font-semibold text-navy">Welcome, {{ user.display_name }}</h1>
+  <p class="mt-1 text-slate-600">This is your patient dashboard.</p>
+
+  <div class="mt-8 grid gap-5 md:grid-cols-3">
+    <div class="rounded-xl border border-slate-200 p-5">
+      <h2 class="font-semibold text-navy">Today's plan</h2>
+      <p class="mt-1 text-sm text-slate-500">Coming soon: your assigned exercises will appear here.</p>
+    </div>
+    <div class="rounded-xl border border-slate-200 p-5">
+      <h2 class="font-semibold text-navy">My progress</h2>
+      <p class="mt-1 text-sm text-slate-500">Coming soon: your progress history.</p>
+    </div>
+    <div class="rounded-xl border border-slate-200 p-5">
+      <h2 class="font-semibold text-navy">Appointments</h2>
+      <p class="mt-1 text-sm text-slate-500">Coming soon: your upcoming sessions.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Home{% endblock %} | RehabConnect</title>
+
+  {# Tailwind via the Play CDN: no build step, perfect while learning. See README for production notes. #}
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50: '#E8F5F1', 100: '#C9E8DF', 500: '#1B998B', 600: '#0F6E56', 700: '#0B5A47' },
+            navy: '#12355B',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-slate-800 antialiased">
+
+  {% include "partials/navbar.html" %}
+  {% include "partials/messages.html" %}
+
+  <main class="flex-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/footer.html" %}
+
+  <script>
+    // Mobile menu toggle
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    if (btn && menu) btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
