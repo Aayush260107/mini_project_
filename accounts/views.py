@@ -4,6 +4,8 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView
 from django.shortcuts import redirect, render
 
+from progress.queries import patient_dashboard_data, therapist_dashboard_data
+
 from .decorators import role_required
 from .forms import LoginForm, RegisterForm
 from .models import User
@@ -42,9 +44,9 @@ def dashboard(request):
 
 @role_required(User.Role.PATIENT)
 def patient_dashboard(request):
-    return render(request, "dashboards/patient.html")
+    return render(request, "dashboards/patient.html", patient_dashboard_data(request.user))
 
 
 @role_required(User.Role.THERAPIST)
 def therapist_dashboard(request):
-    return render(request, "dashboards/therapist.html")
+    return render(request, "dashboards/therapist.html", therapist_dashboard_data(request.user))

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{% if exercise %}Edit exercise{% else %}Add exercise{% endif %}{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-2xl px-4 py-10">
+  <a href="{% if exercise %}{% url 'exercise_detail' exercise.pk %}{% else %}{% url 'exercise_list' %}{% endif %}" class="text-sm text-brand-600 hover:underline">&larr; Cancel</a>
+  <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h1 class="text-2xl font-semibold text-navy">{% if exercise %}Edit exercise{% else %}Add an exercise{% endif %}</h1>
+    <form method="post" class="mt-6 space-y-4" novalidate>
+      {% csrf_token %}
+      {% include "partials/form_field.html" with field=form.title %}
+      <div class="grid gap-4 sm:grid-cols-2">
+        {% include "partials/form_field.html" with field=form.body_part %}
+        {% include "partials/form_field.html" with field=form.difficulty %}
+      </div>
+      {% include "partials/form_field.html" with field=form.description %}
+      {% include "partials/form_field.html" with field=form.instructions %}
+      {% include "partials/form_field.html" with field=form.video_url %}
+      <button type="submit" class="w-full rounded-lg bg-brand-600 py-2.5 text-sm font-medium text-white hover:bg-brand-700">{% if exercise %}Save changes{% else %}Add to library{% endif %}</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

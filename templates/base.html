@@ -5,22 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Home{% endblock %} | RehabConnect</title>
 
+  {# Fonts: Poppins for headings, Inter for everything else. #}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
   {# Tailwind via the Play CDN: no build step, perfect while learning. See README for production notes. #}
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
+          // Colour palette. To re-theme the whole site, change the hex codes here.
           colors: {
-            brand: { 50: '#E8F5F1', 100: '#C9E8DF', 500: '#1B998B', 600: '#0F6E56', 700: '#0B5A47' },
-            navy: '#12355B',
+            brand: {
+              50: '#EFFFFD',   // page background (off-white mint)
+              100: '#CFF7F5',  // soft tint: hero, badges, selected states
+              500: '#20D3D0',  // turquoise accent (decorations; avoid white text on it)
+              600: '#125A73',  // deep teal: buttons, links
+              700: '#0D4659',  // darker teal: hover states, strong text
+            },
+            navy: '#0D4659',     // headings
+            coral: '#FF5A55',    // highlights, warnings, pain bars
+            crimson: '#9B2929',  // errors, high pain text
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'],
           },
         },
       },
     };
   </script>
+  <style>
+    /* All headings use Poppins (the "display" font). Body text uses Inter via Tailwind's "sans". */
+    h1, h2, h3, h4 { font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif; }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col bg-white text-slate-800 antialiased">
+<body class="min-h-screen flex flex-col bg-brand-50 text-slate-800 antialiased">
 
   {% include "partials/navbar.html" %}
   {% include "partials/messages.html" %}

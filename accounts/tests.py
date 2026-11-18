@@ -1,5 +1,8 @@
+import django
 from django.test import TestCase
 from django.urls import reverse
+
+from unittest import skipIf
 
 from .models import PatientProfile, TherapistProfile, User
 
@@ -97,6 +100,8 @@ class LoginAndRoleTests(TestCase):
         self.client.login(username="thera", password=PASSWORD)
         self.assertEqual(self.client.get(reverse("patient_dashboard")).status_code, 403)
 
+
+    @skipIf(django.VERSION < (5, 0), "Django 4.2 still allows logout by GET")
     def test_logout_requires_post_and_logs_out(self):
         self.client.login(username="pat", password=PASSWORD)
         self.assertEqual(self.client.get(reverse("logout")).status_code, 405)

@@ -6,7 +6,7 @@ from .models import PatientProfile, TherapistProfile, User
 
 # Tailwind classes shared by every text input, so all forms look the same.
 INPUT_CLASSES = (
-    "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm "
+    "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm "
     "focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600"
 )
 

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Patients{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-6xl px-4 py-10">
+  <div class="flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <h1 class="text-2xl font-semibold text-navy">My patients</h1>
+      <p class="mt-1 text-sm text-slate-600">Patients you have assigned a plan to. Numbers cover the last 7 days.</p>
+    </div>
+    <a href="{% url 'plan_create' %}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700">New plan</a>
+  </div>
+
+  {% if rows %}
+  <div class="mt-6 overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <table class="w-full text-left text-sm">
+      <thead class="bg-brand-50 text-xs uppercase tracking-wide text-slate-600">
+        <tr>
+          <th class="px-4 py-3 font-medium">Patient</th>
+          <th class="px-4 py-3 font-medium">Active plans</th>
+          <th class="px-4 py-3 font-medium">Exercises done</th>
+          <th class="px-4 py-3 font-medium">Avg pain</th>
+          <th class="px-4 py-3 font-medium">Last activity</th>
+          <th class="px-4 py-3"></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {% for row in rows %}
+        <tr>
+          <td class="px-4 py-3 font-medium text-navy"><a href="{% url 'patient_progress' row.patient.pk %}" class="hover:underline">{{ row.patient.display_name }}</a></td>
+          <td class="px-4 py-3">{{ row.active_plans }}</td>
+          <td class="px-4 py-3">{% if row.week.percent is None %}-{% else %}{{ row.week.percent }}%{% endif %}</td>
+          <td class="px-4 py-3 {% if row.week.avg_pain and row.week.avg_pain >= 7 %}font-semibold text-crimson{% endif %}">{% if row.week.avg_pain is None %}-{% else %}{{ row.week.avg_pain }}/10{% endif %}</td>
+          <td class="whitespace-nowrap px-4 py-3 text-slate-600">{% if row.week.last_log_date %}{{ row.week.last_log_date|date:"d M" }}{% else %}-{% endif %}</td>
+          <td class="whitespace-nowrap px-4 py-3 text-right">
+            <a href="{% url 'patient_progress' row.patient.pk %}" class="text-brand-600 hover:underline">Progress</a>
+            <a href="{% url 'plan_create' %}?patient={{ row.patient.pk }}" class="ml-3 text-brand-600 hover:underline">New plan</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="mt-6 rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
+    <p class="font-medium text-navy">No patients yet</p>
+    <p class="mt-1 text-sm text-slate-600">A patient appears here once you assign them a plan.</p>
+    <a href="{% url 'plan_create' %}" class="mt-4 inline-block rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700">Assign a plan</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
