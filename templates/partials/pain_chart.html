@@ -1,0 +1,20 @@
+{# Needs: chart (list from pain_by_day) and chart_days. Highest pain per day as plain Tailwind bars. #}
+{% if chart %}
+<div class="flex h-32 items-end gap-2 border-b border-slate-200">
+  {% for day in chart %}
+    <div class="flex h-full flex-1 items-end justify-center" title="{{ day.date|date:'d M' }}: highest pain {{ day.level }} / 10">
+      <div class="w-full max-w-[28px] rounded-t {% if day.level >= 7 %}bg-crimson{% elif day.level >= 4 %}bg-coral{% else %}bg-brand-500{% endif %}" style="height: {{ day.height }}%"></div>
+    </div>
+  {% endfor %}
+</div>
+<div class="mt-1 flex gap-2 text-[10px] text-slate-500">
+  {% for day in chart %}<span class="flex-1 text-center">{{ day.date|date:"d M" }}<br><span class="font-medium text-slate-700">{{ day.level }}</span></span>{% endfor %}
+</div>
+<p class="mt-3 text-xs text-slate-500">
+  <span class="mr-1 inline-block h-2 w-2 rounded-sm bg-brand-500"></span>0-3 mild
+  <span class="ml-3 mr-1 inline-block h-2 w-2 rounded-sm bg-coral"></span>4-6 moderate
+  <span class="ml-3 mr-1 inline-block h-2 w-2 rounded-sm bg-crimson"></span>7-10 severe
+</p>
+{% else %}
+<p class="text-sm text-slate-500">No pain levels logged in the last {{ chart_days }} days.</p>
+{% endif %}

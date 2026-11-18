@@ -1,0 +1,27 @@
+{# One exercise row inside the plan form. Used for existing rows and for the blank "template" row. #}
+<div data-row class="rounded-lg border border-slate-200 bg-slate-50 p-3">
+  {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+  <div class="grid gap-3 sm:grid-cols-12">
+    <div class="sm:col-span-5">
+      <label for="{{ form.exercise.id_for_label }}" class="mb-1 block text-xs font-medium text-slate-600">Exercise</label>
+      {{ form.exercise }}
+    </div>
+    <div class="sm:col-span-2">
+      <label for="{{ form.sets.id_for_label }}" class="mb-1 block text-xs font-medium text-slate-600">Sets</label>
+      {{ form.sets }}
+    </div>
+    <div class="sm:col-span-2">
+      <label for="{{ form.reps.id_for_label }}" class="mb-1 block text-xs font-medium text-slate-600">Reps</label>
+      {{ form.reps }}
+    </div>
+    <div class="sm:col-span-3">
+      <label for="{{ form.notes.id_for_label }}" class="mb-1 block text-xs font-medium text-slate-600">Tip</label>
+      {{ form.notes }}
+    </div>
+  </div>
+  {% for field in form.visible_fields %}{% for error in field.errors %}<p class="mt-1 text-xs text-crimson">{{ field.label }}: {{ error }}</p>{% endfor %}{% endfor %}
+  {% for error in form.non_field_errors %}<p class="mt-1 text-xs text-crimson">{{ error }}</p>{% endfor %}
+  <label class="mt-2 flex w-fit items-center gap-2 text-xs text-slate-600">
+    {{ form.DELETE }} Remove this exercise
+  </label>
+</div>

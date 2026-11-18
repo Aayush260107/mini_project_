@@ -1,0 +1,20 @@
+{# Needs: rows (from plan_rows). Overall stats for each plan. #}
+{% if rows %}
+<div class="grid gap-4 sm:grid-cols-2">
+  {% for row in rows %}
+  <a href="{% url 'plan_detail' row.plan.pk %}" class="block rounded-xl border border-slate-200 bg-white p-5 hover:border-brand-500">
+    <div class="flex items-start justify-between gap-2">
+      <h3 class="font-semibold text-navy">{{ row.plan.title }}</h3>
+      {% include "partials/plan_badge.html" with plan=row.plan %}
+    </div>
+    <p class="mt-1 text-xs text-slate-500">{{ row.plan.start_date|date:"d M" }} - {{ row.plan.end_date|date:"d M Y" }}</p>
+    <div class="mt-3 flex gap-6 text-sm">
+      <div><span class="text-2xl font-semibold text-navy">{% if row.stats.percent is None %}-{% else %}{{ row.stats.percent }}%{% endif %}</span><br><span class="text-xs text-slate-500">completed</span></div>
+      <div><span class="text-2xl font-semibold {% if row.stats.avg_pain and row.stats.avg_pain >= 7 %}text-crimson{% else %}text-navy{% endif %}">{% if row.stats.avg_pain is None %}-{% else %}{{ row.stats.avg_pain }}{% endif %}</span><br><span class="text-xs text-slate-500">avg pain /10</span></div>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<p class="text-sm text-slate-500">No plans yet.</p>
+{% endif %}

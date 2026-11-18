@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{% if user.is_therapist %}Plans{% else %}My plans{% endif %}{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-6xl px-4 py-10">
+  <div class="flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <h1 class="text-2xl font-semibold text-navy">{% if user.is_therapist %}Plans you assigned{% else %}My plans{% endif %}</h1>
+      <p class="mt-1 text-sm text-slate-600">{{ plans|length }} plan{{ plans|length|pluralize }}.</p>
+    </div>
+    {% if user.is_therapist %}
+    <a href="{% url 'plan_create' %}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700">New plan</a>
+    {% endif %}
+  </div>
+
+  {% if plans %}
+  <div class="mt-6 overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <table class="w-full text-left text-sm">
+      <thead class="bg-brand-50 text-xs uppercase tracking-wide text-slate-600">
+        <tr>
+          <th class="px-4 py-3 font-medium">Plan</th>
+          <th class="px-4 py-3 font-medium">{% if user.is_therapist %}Patient{% else %}Therapist{% endif %}</th>
+          <th class="px-4 py-3 font-medium">Dates</th>
+          <th class="px-4 py-3 font-medium">Exercises</th>
+          <th class="px-4 py-3 font-medium">Status</th>
+          <th class="px-4 py-3"></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {% for plan in plans %}
+        <tr>
+          <td class="px-4 py-3 font-medium text-navy"><a href="{% url 'plan_detail' plan.pk %}" class="hover:underline">{{ plan.title }}</a></td>
+          <td class="px-4 py-3">{% if user.is_therapist %}{{ plan.patient.display_name }}{% else %}{{ plan.therapist.display_name }}{% endif %}</td>
+          <td class="whitespace-nowrap px-4 py-3 text-slate-600">{{ plan.start_date|date:"d M" }} - {{ plan.end_date|date:"d M Y" }}</td>
+          <td class="px-4 py-3">{{ plan.item_count }}</td>
+          <td class="px-4 py-3">{% include "partials/plan_badge.html" %}</td>
+          <td class="whitespace-nowrap px-4 py-3 text-right">
+            <a href="{% url 'plan_detail' plan.pk %}" class="text-brand-600 hover:underline">View</a>
+            {% if user.is_therapist %}<a href="{% url 'plan_update' plan.pk %}" class="ml-3 text-brand-600 hover:underline">Edit</a>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="mt-6 rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
+    {% if user.is_therapist %}
+      <p class="font-medium text-navy">You have not assigned any plans yet</p>
+      <a href="{% url 'plan_create' %}" class="mt-4 inline-block rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700">Create the first plan</a>
+    {% else %}
+      <p class="font-medium text-navy">No plans yet</p>
+      <p class="mt-1 text-sm text-slate-600">Your therapist will assign an exercise plan to you. It will show up here.</p>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

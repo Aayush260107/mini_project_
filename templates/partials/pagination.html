@@ -1,0 +1,12 @@
+{# Needs: page (a Paginator page) and querystring (the current filters, without page). #}
+{% if page.paginator.num_pages > 1 %}
+<nav class="mt-8 flex items-center justify-between text-sm" aria-label="Pagination">
+  {% if page.has_previous %}
+    <a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page.previous_page_number }}" class="rounded-lg border border-slate-300 bg-white px-4 py-1.5 hover:bg-slate-50">Previous</a>
+  {% else %}<span></span>{% endif %}
+  <span class="text-slate-600">Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}
+    <a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page.next_page_number }}" class="rounded-lg border border-slate-300 bg-white px-4 py-1.5 hover:bg-slate-50">Next</a>
+  {% else %}<span></span>{% endif %}
+</nav>
+{% endif %}

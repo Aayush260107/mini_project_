@@ -1,0 +1,31 @@
+{# Needs: logs (ProgressLog list). show_patient=True adds a patient column (therapist view). #}
+{% if logs %}
+<div class="overflow-x-auto">
+  <table class="w-full text-left text-sm">
+    <thead class="text-xs uppercase tracking-wide text-slate-500">
+      <tr>
+        <th class="py-2 pr-4 font-medium">Date</th>
+        {% if show_patient %}<th class="py-2 pr-4 font-medium">Patient</th>{% endif %}
+        <th class="py-2 pr-4 font-medium">Exercise</th>
+        <th class="py-2 pr-4 font-medium">Done</th>
+        <th class="py-2 pr-4 font-medium">Pain</th>
+        <th class="py-2 font-medium">Note</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-100">
+      {% for log in logs %}
+      <tr>
+        <td class="whitespace-nowrap py-2 pr-4">{{ log.log_date|date:"d M" }}</td>
+        {% if show_patient %}<td class="py-2 pr-4">{{ log.plan_exercise.plan.patient.display_name }}</td>{% endif %}
+        <td class="py-2 pr-4">{{ log.plan_exercise.exercise.title }}</td>
+        <td class="py-2 pr-4">{% if log.completed %}<span class="font-medium text-brand-600">Yes</span>{% else %}<span class="text-slate-500">No</span>{% endif %}</td>
+        <td class="py-2 pr-4 {% if log.pain_level >= 7 %}font-semibold text-crimson{% endif %}">{{ log.pain_level }}/10</td>
+        <td class="py-2 text-slate-600">{{ log.notes|default:"-" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="text-sm text-slate-500">Nothing logged yet.</p>
+{% endif %}

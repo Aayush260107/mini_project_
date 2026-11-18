@@ -2,7 +2,7 @@
 <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur">
   <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
 
-    <a href="{% url 'home' %}" class="flex items-center gap-2 text-lg font-semibold text-navy">
+    <a href="{% url 'home' %}" class="flex items-center gap-2 font-display text-lg font-semibold text-navy">
       <svg class="h-6 w-6 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l2-6 4 12 2-6h6"/>
       </svg>
@@ -11,9 +11,21 @@
 
     <ul class="hidden items-center gap-6 text-sm text-slate-600 md:flex">
       <li><a href="{% url 'home' %}" class="hover:text-brand-600">Home</a></li>
-      <li><a href="{% url 'home' %}#features" class="hover:text-brand-600">Features</a></li>
-      <li><a href="{% url 'home' %}#how-it-works" class="hover:text-brand-600">How it works</a></li>
-      <li><a href="{% url 'home' %}#contact" class="hover:text-brand-600">Contact</a></li>
+      {% if user.is_authenticated %}
+        {% if user.is_therapist %}
+          <li><a href="{% url 'patient_list' %}" class="hover:text-brand-600">Patients</a></li>
+          <li><a href="{% url 'plan_list' %}" class="hover:text-brand-600">Plans</a></li>
+          <li><a href="{% url 'exercise_list' %}" class="hover:text-brand-600">Exercise library</a></li>
+        {% else %}
+          <li><a href="{% url 'today_plan' %}" class="hover:text-brand-600">Today</a></li>
+          <li><a href="{% url 'plan_list' %}" class="hover:text-brand-600">My plans</a></li>
+          <li><a href="{% url 'my_progress' %}" class="hover:text-brand-600">Progress</a></li>
+        {% endif %}
+      {% else %}
+        <li><a href="{% url 'home' %}#features" class="hover:text-brand-600">Features</a></li>
+        <li><a href="{% url 'home' %}#how-it-works" class="hover:text-brand-600">How it works</a></li>
+        <li><a href="{% url 'home' %}#contact" class="hover:text-brand-600">Contact</a></li>
+      {% endif %}
     </ul>
 
     <div class="hidden items-center gap-2 md:flex">
@@ -39,9 +51,21 @@
   <div id="mobile-menu" class="hidden border-t border-slate-200 px-4 pb-4 md:hidden">
     <ul class="space-y-3 py-3 text-sm text-slate-600">
       <li><a href="{% url 'home' %}">Home</a></li>
-      <li><a href="{% url 'home' %}#features">Features</a></li>
-      <li><a href="{% url 'home' %}#how-it-works">How it works</a></li>
-      <li><a href="{% url 'home' %}#contact">Contact</a></li>
+      {% if user.is_authenticated %}
+        {% if user.is_therapist %}
+          <li><a href="{% url 'patient_list' %}">Patients</a></li>
+          <li><a href="{% url 'plan_list' %}">Plans</a></li>
+          <li><a href="{% url 'exercise_list' %}">Exercise library</a></li>
+        {% else %}
+          <li><a href="{% url 'today_plan' %}">Today</a></li>
+          <li><a href="{% url 'plan_list' %}">My plans</a></li>
+          <li><a href="{% url 'my_progress' %}">Progress</a></li>
+        {% endif %}
+      {% else %}
+        <li><a href="{% url 'home' %}#features">Features</a></li>
+        <li><a href="{% url 'home' %}#how-it-works">How it works</a></li>
+        <li><a href="{% url 'home' %}#contact">Contact</a></li>
+      {% endif %}
     </ul>
     <div class="flex gap-2">
       {% if user.is_authenticated %}

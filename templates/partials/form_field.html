@@ -1,0 +1,7 @@
+{# One labelled form field with errors and help text. Use: {% include "partials/form_field.html" with field=form.title %} #}
+<div>
+  <label for="{{ field.id_for_label }}" class="mb-1 block text-sm font-medium">{{ field.label }}</label>
+  {{ field }}
+  {% for error in field.errors %}<p class="mt-1 text-xs text-crimson">{{ error }}</p>{% endfor %}
+  {% if field.help_text %}<p class="mt-1 text-xs text-slate-500">{{ field.help_text }}</p>{% endif %}
+</div>
