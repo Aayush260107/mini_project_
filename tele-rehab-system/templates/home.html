@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+{# ---------- Hero ---------- #}
+<section class="bg-brand-50">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2">
+    <div>
+      <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-brand-600">Remote physiotherapy platform</p>
+      <h1 class="text-3xl font-semibold leading-tight text-navy md:text-4xl">Recover at home, guided by your therapist</h1>
+      <p class="mt-4 max-w-md text-slate-600">
+        Follow assigned exercise plans, log your progress, and book sessions without the travel.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        {% if user.is_authenticated %}
+          <a href="{% url 'dashboard' %}" class="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-700">Go to dashboard</a>
+        {% else %}
+          <a href="{% url 'register' %}" class="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-700">Get started</a>
+          <a href="{% url 'register' %}?role=therapist" class="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm hover:bg-cream">I'm a therapist</a>
+        {% endif %}
+      </div>
+    </div>
+
+    {# Sample plan card (static preview) #}
+    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <p class="mb-3 text-xs text-slate-500">Today's plan (sample)</p>
+      <ul class="divide-y divide-slate-100 text-sm">
+        <li class="flex items-center justify-between py-2.5">
+          <span class="flex items-center gap-2"><span class="h-4 w-4 rounded-full bg-brand-500"></span>Shoulder raises</span>
+          <span class="text-slate-500">3 x 10</span>
+        </li>
+        <li class="flex items-center justify-between py-2.5">
+          <span class="flex items-center gap-2"><span class="h-4 w-4 rounded-full bg-brand-500"></span>Wall push-ups</span>
+          <span class="text-slate-500">2 x 12</span>
+        </li>
+        <li class="flex items-center justify-between py-2.5">
+          <span class="flex items-center gap-2"><span class="h-4 w-4 rounded-full border-2 border-slate-300"></span>Neck stretch</span>
+          <span class="text-slate-500">3 x 15</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+{# ---------- Features ---------- #}
+<section id="features" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16">
+  <h2 class="text-2xl font-semibold text-navy">Everything you need to recover</h2>
+  <p class="mt-2 text-slate-600">A small set of features, done well.</p>
+
+  <div class="mt-8 grid gap-5 md:grid-cols-3">
+    <div class="rounded-xl border border-slate-200 p-5">
+      <div class="mb-3 h-1.5 w-10 rounded bg-brand-500"></div>
+      <h3 class="font-semibold text-navy">Exercise plans</h3>
+      <p class="mt-1 text-sm text-slate-600">Daily checklist with sets, reps and demo videos, assigned by your therapist.</p>
+    </div>
+    <div class="rounded-xl border border-slate-200 p-5">
+      <div class="mb-3 h-1.5 w-10 rounded bg-brand-500"></div>
+      <h3 class="font-semibold text-navy">Progress tracking</h3>
+      <p class="mt-1 text-sm text-slate-600">Log completed exercises and pain levels, and see your history over time.</p>
+    </div>
+    <div class="rounded-xl border border-slate-200 p-5">
+      <div class="mb-3 h-1.5 w-10 rounded bg-brand-500"></div>
+      <h3 class="font-semibold text-navy">Online sessions</h3>
+      <p class="mt-1 text-sm text-slate-600">Book appointments with your therapist and join through a video link.</p>
+    </div>
+  </div>
+</section>
+
+{# ---------- How it works ---------- #}
+<section id="how-it-works" class="scroll-mt-20 bg-cream">
+  <div class="mx-auto max-w-6xl px-4 py-16">
+    <h2 class="text-2xl font-semibold text-navy">How it works</h2>
+    <ol class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {% for step in steps %}
+      <li class="flex items-start gap-3">
+        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-600 text-sm font-semibold text-white">{{ forloop.counter }}</span>
+        <div>
+          <p class="font-medium text-navy">{{ step.title }}</p>
+          <p class="text-sm text-slate-600">{{ step.text }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+{# ---------- Call to action ---------- #}
+{% if not user.is_authenticated %}
+<section class="mx-auto max-w-6xl px-4 py-16 text-center">
+  <h2 class="text-2xl font-semibold text-navy">Ready to start your recovery?</h2>
+  <p class="mt-2 text-slate-600">Create a free account as a patient or a therapist.</p>
+  <a href="{% url 'register' %}" class="mt-6 inline-block rounded-lg bg-brand-600 px-6 py-2.5 text-sm font-medium text-white hover:bg-brand-700">Create an account</a>
+</section>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}{{ plan.title }}{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-4xl px-4 py-10">
+  <a href="{% url 'plan_list' %}" class="text-sm text-slate-600 hover:underline">&larr; All plans</a>
+
+  <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-6">
+    <div class="flex flex-wrap items-start justify-between gap-3">
+      <div>
+        <h1 class="text-2xl font-semibold text-navy">{{ plan.title }}</h1>
+        <p class="mt-1 text-sm text-slate-600">
+          {% if user.is_therapist %}Patient: {{ plan.patient }}{% else %}Therapist: {{ plan.therapist }}{% endif %}
+          &middot; {{ plan.start_date|date:"d M" }} &ndash; {{ plan.end_date|date:"d M Y" }}
+          &middot; {% if plan.is_active %}Active{% else %}Finished{% endif %}
+        </p>
+        {% if plan.notes %}<p class="mt-3 text-sm text-slate-700">{{ plan.notes }}</p>{% endif %}
+      </div>
+      <div class="text-right">
+        <p class="text-xs text-slate-500">Adherence index</p>
+        {% include "partials/adherence_bar.html" with value=adherence %}
+        <p class="mt-1 text-xs text-slate-500">{{ completed }} of {{ expected }} sessions so far</p>
+      </div>
+    </div>
+
+    {% if user.is_therapist %}
+      <div class="mt-5 flex flex-wrap gap-3 border-t border-slate-100 pt-4">
+        <a href="{% url 'plan_edit' plan.pk %}" class="rounded-lg border border-slate-300 px-4 py-1.5 text-sm hover:bg-cream">Edit plan</a>
+        <form method="post" action="{% url 'plan_toggle_active' plan.pk %}">{% csrf_token %}
+          <button type="submit" class="rounded-lg border border-slate-300 px-4 py-1.5 text-sm hover:bg-cream">{% if plan.is_active %}Mark finished{% else %}Reactivate{% endif %}</button>
+        </form>
+        <form method="post" action="{% url 'plan_delete' plan.pk %}" onsubmit="return confirm('Delete this plan and its logs?');">{% csrf_token %}
+          <button type="submit" class="rounded-lg border border-maroon px-4 py-1.5 text-sm text-maroon hover:bg-maroon/10">Delete</button>
+        </form>
+      </div>
+    {% endif %}
+  </div>
+
+  <h2 class="mt-8 text-lg font-semibold text-navy">{% if can_log %}Today's exercises{% else %}Exercises{% endif %}</h2>
+  <div class="mt-3 space-y-3">
+    {% for item in items %}
+      <div class="rounded-xl border border-slate-200 bg-white p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <a href="{% url 'exercise_detail' item.exercise.pk %}" class="font-medium text-teal hover:underline">{{ item.exercise.name }}</a>
+            <p class="text-sm text-slate-600">{{ item.sets }} x {{ item.reps }} &middot; {{ item.days_per_week }} day{{ item.days_per_week|pluralize }}/week{% if item.notes %} &middot; {{ item.notes }}{% endif %}</p>
+          </div>
+          {% if item.today_log %}
+            <span class="rounded-full px-2.5 py-0.5 text-xs {% if item.today_log.completed %}bg-brand-50 text-teal{% else %}bg-coral/20 text-maroon{% endif %}">
+              {% if item.today_log.completed %}Done today{% else %}Skipped today{% endif %} &middot; pain {{ item.today_log.pain_level }}
+            </span>
+          {% endif %}
+        </div>
+        {% if can_log %}
+          <form method="post" action="{% url 'log_exercise' item.id %}" class="mt-3 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-3">
+            {% csrf_token %}
+            <label class="flex items-center gap-2 text-sm">{{ item.log_form.completed }} Done</label>
+            <label class="flex items-center gap-2 text-sm">Pain (0-10) {{ item.log_form.pain_level }}</label>
+            <div class="min-w-[10rem] flex-1">{{ item.log_form.notes }}</div>
+            <button type="submit" class="rounded-lg bg-brand-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-brand-700">{% if item.today_log %}Update{% else %}Save{% endif %}</button>
+          </form>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+
+  <h2 class="mt-8 text-lg font-semibold text-navy">Recent progress</h2>
+  <div class="mt-3 overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <table class="w-full text-left text-sm">
+      <thead class="bg-brand-50 text-xs uppercase tracking-wide text-teal">
+        <tr><th class="px-4 py-3">Date</th><th class="px-4 py-3">Exercise</th><th class="px-4 py-3">Done</th><th class="px-4 py-3">Pain</th><th class="px-4 py-3">Note</th></tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {% for log in logs %}
+        <tr>
+          <td class="px-4 py-2.5">{{ log.date|date:"d M" }}</td>
+          <td class="px-4 py-2.5">{{ log.plan_exercise.exercise.name }}</td>
+          <td class="px-4 py-2.5">{% if log.completed %}Yes{% else %}No{% endif %}</td>
+          <td class="px-4 py-2.5 {% if log.pain_level >= 7 %}font-medium text-maroon{% endif %}">{{ log.pain_level }}/10</td>
+          <td class="px-4 py-2.5 text-slate-600">{{ log.notes|default:"-" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="px-4 py-6 text-center text-slate-500">Nothing logged yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

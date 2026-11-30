@@ -1,0 +1,11 @@
+{# Usage: {% include "partials/adherence_bar.html" with value=adherence %}  (value may be None) #}
+{% if value is None %}
+  <span class="text-xs text-slate-500">Not started</span>
+{% else %}
+  <div class="flex items-center gap-2">
+    <div class="h-2 w-24 overflow-hidden rounded-full bg-slate-200">
+      <div class="h-full rounded-full {% if value >= 80 %}bg-turquoise{% elif value >= 50 %}bg-coral{% else %}bg-maroon{% endif %}" style="width: {{ value }}%"></div>
+    </div>
+    <span class="text-xs font-medium text-slate-700">{{ value }}%</span>
+  </div>
+{% endif %}
