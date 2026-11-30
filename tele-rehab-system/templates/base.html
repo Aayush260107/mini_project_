@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Home{% endblock %} | RehabConnect</title>
+
+  {# Tailwind via the Play CDN: no build step, perfect while learning. See README for production notes. #}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          // Project palette: dark red, coral, off-white, turquoise, deep teal
+          colors: {
+            maroon: '#7A1F2B',
+            coral: '#F26B5B',
+            cream: '#FBF6EE',
+            turquoise: '#2BB5A9',
+            teal: '#0E4D55',
+            brand: { 50: '#E7F6F4', 100: '#C5EAE6', 500: '#2BB5A9', 600: '#0E4D55', 700: '#093A41' },
+            navy: '#0E4D55',
+          },
+          fontFamily: { sans: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-screen flex flex-col bg-cream text-slate-800 antialiased">
+
+  {% include "partials/navbar.html" %}
+  {% include "partials/messages.html" %}
+
+  <main class="flex-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/footer.html" %}
+
+  <script>
+    // Mobile menu toggle
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    if (btn && menu) btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Plans{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-6xl px-4 py-10">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-2xl font-semibold text-navy">{% if user.is_therapist %}Plans I've assigned{% else %}My plans{% endif %}</h1>
+    {% if user.is_therapist %}
+      <a href="{% url 'plan_create' %}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700">Create plan</a>
+    {% endif %}
+  </div>
+
+  <div class="mt-6 overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <table class="w-full text-left text-sm">
+      <thead class="bg-brand-50 text-xs uppercase tracking-wide text-teal">
+        <tr>
+          <th class="px-4 py-3">Plan</th>
+          <th class="px-4 py-3">{% if user.is_therapist %}Patient{% else %}Therapist{% endif %}</th>
+          <th class="px-4 py-3">Dates</th>
+          <th class="px-4 py-3">Status</th>
+          <th class="px-4 py-3">Adherence</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {% for row in rows %}
+        <tr>
+          <td class="px-4 py-3"><a href="{% url 'plan_detail' row.plan.pk %}" class="font-medium text-teal hover:underline">{{ row.plan.title }}</a></td>
+          <td class="px-4 py-3">{% if user.is_therapist %}{{ row.plan.patient }}{% else %}{{ row.plan.therapist }}{% endif %}</td>
+          <td class="px-4 py-3 text-slate-600">{{ row.plan.start_date|date:"d M" }} &ndash; {{ row.plan.end_date|date:"d M Y" }}</td>
+          <td class="px-4 py-3">{% if row.plan.is_active %}<span class="rounded-full bg-brand-50 px-2 py-0.5 text-xs text-teal">Active</span>{% else %}<span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600">Finished</span>{% endif %}</td>
+          <td class="px-4 py-3">{% include "partials/adherence_bar.html" with value=row.adherence %}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="px-4 py-8 text-center text-slate-500">{% if user.is_therapist %}You haven't assigned any plans yet.{% else %}No plan has been assigned to you yet.{% endif %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

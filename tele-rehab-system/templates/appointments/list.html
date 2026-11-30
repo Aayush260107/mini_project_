@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Appointments{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-4xl px-4 py-10">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-2xl font-semibold text-navy">Appointments</h1>
+    {% if user.is_patient %}
+      <a href="{% url 'appointment_request' %}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700">Request appointment</a>
+    {% endif %}
+  </div>
+
+  <div class="mt-6 space-y-3">
+    {% for appt in appointments %}
+      <div class="rounded-xl border border-slate-200 bg-white p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="font-medium text-navy">{{ appt.scheduled_at|date:"D, d M Y, g:i A" }}</p>
+            <p class="text-sm text-slate-600">{% if user.is_therapist %}With {{ appt.patient }}{% else %}With {{ appt.therapist }}{% endif %}{% if appt.reason %} &middot; {{ appt.reason }}{% endif %}</p>
+          </div>
+          <span class="rounded-full px-2.5 py-0.5 text-xs
+            {% if appt.status == 'confirmed' %}bg-brand-50 text-teal{% elif appt.status == 'requested' %}bg-coral/20 text-maroon{% elif appt.status == 'cancelled' %}bg-maroon/10 text-maroon{% else %}bg-slate-100 text-slate-600{% endif %}">{{ appt.get_status_display }}</span>
+        </div>
+
+        {% if appt.status == 'confirmed' and appt.meeting_link %}
+          <a href="{{ appt.meeting_link }}" target="_blank" rel="noopener" class="mt-3 inline-block rounded-lg bg-coral px-4 py-1.5 text-sm font-medium text-white hover:opacity-90">Join video call</a>
+        {% endif %}
+
+        {% if appt.confirm_form and appt.status == 'requested' or appt.confirm_form and appt.status == 'confirmed' %}
+          <form method="post" action="{% url 'appointment_confirm' appt.pk %}" class="mt-3 flex flex-wrap items-end gap-2 border-t border-slate-100 pt-3">
+            {% csrf_token %}
+            <div class="min-w-[14rem] flex-1">{{ appt.confirm_form.meeting_link }}</div>
+            <button type="submit" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700">{% if appt.status == 'requested' %}Confirm{% else %}Update link{% endif %}</button>
+          </form>
+        {% endif %}
+
+        <div class="mt-3 flex gap-2">
+          {% if user.is_therapist and appt.status == 'confirmed' %}
+            <form method="post" action="{% url 'appointment_complete' appt.pk %}">{% csrf_token %}<button type="submit" class="rounded-lg border border-slate-300 px-3 py-1 text-xs hover:bg-cream">Mark completed</button></form>
+          {% endif %}
+          {% if appt.status == 'requested' or appt.status == 'confirmed' %}
+            <form method="post" action="{% url 'appointment_cancel' appt.pk %}" onsubmit="return confirm('Cancel this appointment?');">{% csrf_token %}<button type="submit" class="rounded-lg border border-maroon px-3 py-1 text-xs text-maroon hover:bg-maroon/10">Cancel</button></form>
+          {% endif %}
+        </div>
+      </div>
+    {% empty %}
+      <p class="rounded-xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">No appointments yet.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

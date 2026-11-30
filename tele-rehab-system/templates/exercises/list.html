@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Exercise library{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-6xl px-4 py-10">
+  <div class="flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <h1 class="text-2xl font-semibold text-navy">Exercise library</h1>
+      <p class="mt-1 text-sm text-slate-600">{{ exercises|length }} exercise{{ exercises|length|pluralize }}</p>
+    </div>
+    {% if user.is_therapist %}
+      <a href="{% url 'exercise_create' %}" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700">Add exercise</a>
+    {% endif %}
+  </div>
+
+  <form method="get" class="mt-6 flex flex-wrap gap-3">
+    <input type="search" name="q" value="{{ q }}" placeholder="Search exercises" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm sm:w-64">
+    <select name="area" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
+      <option value="">All body areas</option>
+      {% for value, label in areas %}<option value="{{ value }}" {% if value == area %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+    <select name="level" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
+      <option value="">All levels</option>
+      {% for value, label in levels %}<option value="{{ value }}" {% if value == level %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+    <button type="submit" class="rounded-lg bg-teal px-4 py-2 text-sm font-medium text-white hover:bg-brand-700">Filter</button>
+    {% if q or area or level %}<a href="{% url 'exercise_list' %}" class="self-center text-sm text-slate-600 hover:underline">Clear</a>{% endif %}
+  </form>
+
+  <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {% for ex in exercises %}
+      <a href="{% url 'exercise_detail' ex.pk %}" class="rounded-xl border border-slate-200 bg-white p-5 transition hover:border-turquoise hover:shadow-sm">
+        <div class="mb-2 flex gap-2 text-xs">
+          <span class="rounded-full bg-brand-50 px-2 py-0.5 text-teal">{{ ex.get_body_area_display }}</span>
+          <span class="rounded-full px-2 py-0.5 {% if ex.difficulty == 'hard' %}bg-maroon/10 text-maroon{% elif ex.difficulty == 'moderate' %}bg-coral/20 text-maroon{% else %}bg-slate-100 text-slate-600{% endif %}">{{ ex.get_difficulty_display }}</span>
+        </div>
+        <h2 class="font-semibold text-navy">{{ ex.name }}</h2>
+        <p class="mt-1 text-sm text-slate-600">{{ ex.description }}</p>
+      </a>
+    {% empty %}
+      <p class="col-span-full rounded-xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">No exercises found.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

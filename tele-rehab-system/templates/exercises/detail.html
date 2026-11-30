@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ exercise.name }}{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-3xl px-4 py-10">
+  <a href="{% url 'exercise_list' %}" class="text-sm text-slate-600 hover:underline">&larr; Back to library</a>
+  <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-6">
+    <div class="mb-2 flex gap-2 text-xs">
+      <span class="rounded-full bg-brand-50 px-2 py-0.5 text-teal">{{ exercise.get_body_area_display }}</span>
+      <span class="rounded-full bg-slate-100 px-2 py-0.5 text-slate-600">{{ exercise.get_difficulty_display }}</span>
+    </div>
+    <h1 class="text-2xl font-semibold text-navy">{{ exercise.name }}</h1>
+    <p class="mt-2 text-slate-600">{{ exercise.description }}</p>
+    {% if exercise.instructions %}
+      <h2 class="mt-6 font-semibold text-navy">How to do it</h2>
+      <p class="mt-1 whitespace-pre-line text-sm text-slate-700">{{ exercise.instructions }}</p>
+    {% endif %}
+    {% if exercise.video_url %}
+      <a href="{{ exercise.video_url }}" target="_blank" rel="noopener" class="mt-5 inline-block rounded-lg bg-coral px-4 py-2 text-sm font-medium text-white hover:opacity-90">Watch demo video</a>
+    {% endif %}
+    {% if user.is_therapist %}
+      <div class="mt-6 flex gap-3 border-t border-slate-100 pt-4">
+        <a href="{% url 'exercise_edit' exercise.pk %}" class="rounded-lg border border-slate-300 px-4 py-1.5 text-sm hover:bg-cream">Edit</a>
+        <form method="post" action="{% url 'exercise_delete' exercise.pk %}" onsubmit="return confirm('Delete this exercise?');">
+          {% csrf_token %}
+          <button type="submit" class="rounded-lg border border-maroon px-4 py-1.5 text-sm text-maroon hover:bg-maroon/10">Delete</button>
+        </form>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
